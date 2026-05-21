@@ -1,0 +1,22 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.project
+*.classpath
+*.settings/
+
+# Archivos temporales de persistencia (Opcional: puedes borrarlos de esta lista si quieres subirlos a GitHub)
+# productos.json
+# clientes.json
+# ventas.json
+# estadisticas.json
+
+# Logs
+*.log

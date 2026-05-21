@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import java.lang.String?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mercashop.controller.MainController" stylesheets="@../styles/styles.css">
+    
+    <left>
+        <ScrollPane fitToWidth="true" styleClass="sidebar" prefWidth="320">
+            <VBox spacing="15">
+                <Label text="MERCASHOP" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e3a29;"/>
+                
+                <Separator/>
+                
+                <!-- Gestión de Clientes -->
+                <Label text="Gestión de Clientes" styleClass="section-title"/>
+                <GridPane hgap="5" vgap="5">
+                    <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtNombreCliente" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    
+                    <Label text="Productos:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="cbProductos" GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity"/>
+                    
+                    <Button text="Añadir Prod" onAction="#agregarProductoAClienteTemp" styleClass="button-secondary" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+                
+                <Label text="Carrito temporal:"/>
+                <ListView fx:id="lvCarritoTemp" prefHeight="100"/>
+                <Button text="Crear Cliente" onAction="#crearCliente" styleClass="button" maxWidth="Infinity"/>
+                
+                <Separator/>
+                
+                <!-- Asignación de Cajas -->
+                <Label text="Asignar Cliente a Caja" styleClass="section-title"/>
+                <ComboBox fx:id="cbClientesPendientes" promptText="Seleccionar Cliente..." maxWidth="Infinity"/>
+                
+                <HBox spacing="10">
+                    <RadioButton fx:id="rbAuto" text="Auto" selected="true">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="tgModoAsignacion"/>
+                        </toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="rbManual" text="Manual" toggleGroup="$tgModoAsignacion"/>
+                </HBox>
+                
+                <ComboBox fx:id="cbCajaDestino" promptText="Caja Destino..." maxWidth="Infinity" disable="true"/>
+                <Button text="Asignar y Enviar" onAction="#asignarCliente" styleClass="button" maxWidth="Infinity"/>
+                
+                <Separator/>
+                
+                <!-- CRUD Productos -->
+                <Label text="CRUD Productos" styleClass="section-title"/>
+                <GridPane hgap="5" vgap="5">
+                    <Label text="Nom:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtProdNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Pre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtProdPrecio" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="ms:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtProdTiempo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+                <HBox spacing="5">
+                    <Button text="Añadir" onAction="#guardarProducto" styleClass="button"/>
+                    <Button text="Eliminar" onAction="#eliminarProducto" styleClass="button-danger"/>
+                </HBox>
+                <ListView fx:id="lvProductos" prefHeight="120"/>
+
+            </VBox>
+        </ScrollPane>
+    </left>
+    
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.6">
+            <!-- Sección Superior: Cajas Registradoras -->
+            <VBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 20;">
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <Button text="Iniciar Todas las Cajas" onAction="#iniciarTodasCajas" styleClass="button"/>
+                    <Button text="Reiniciar Simulación" onAction="#reiniciarSimulacion" styleClass="button-danger"/>
+                </HBox>
+                
+                <HBox spacing="20" alignment="CENTER" VBox.vgrow="ALWAYS">
+                    <!-- Caja 1 -->
+                    <VBox styleClass="caja-card" spacing="10" HBox.hgrow="ALWAYS" maxWidth="300">
+                        <Label text="Caja 1" styleClass="caja-title"/>
+                        <HBox>
+                            <Label text="Estado: "/>
+                            <Label fx:id="lblEstado1" text="DISPONIBLE" styleClass="caja-estado-disponible"/>
+                        </HBox>
+                        <Label fx:id="lblCliente1" text="Cliente: Ninguno"/>
+                        <Label fx:id="lblProgreso1" text="Progreso: 0/0"/>
+                        <TextArea fx:id="txtLog1" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="text-area"/>
+                        <Button text="Iniciar Caja 1" onAction="#iniciarCaja1" styleClass="button-secondary" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- Caja 2 -->
+                    <VBox styleClass="caja-card" spacing="10" HBox.hgrow="ALWAYS" maxWidth="300">
+                        <Label text="Caja 2" styleClass="caja-title"/>
+                        <HBox>
+                            <Label text="Estado: "/>
+                            <Label fx:id="lblEstado2" text="DISPONIBLE" styleClass="caja-estado-disponible"/>
+                        </HBox>
+                        <Label fx:id="lblCliente2" text="Cliente: Ninguno"/>
+                        <Label fx:id="lblProgreso2" text="Progreso: 0/0"/>
+                        <TextArea fx:id="txtLog2" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="text-area"/>
+                        <Button text="Iniciar Caja 2" onAction="#iniciarCaja2" styleClass="button-secondary" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- Caja 3 -->
+                    <VBox styleClass="caja-card" spacing="10" HBox.hgrow="ALWAYS" maxWidth="300">
+                        <Label text="Caja 3" styleClass="caja-title"/>
+                        <HBox>
+                            <Label text="Estado: "/>
+                            <Label fx:id="lblEstado3" text="DISPONIBLE" styleClass="caja-estado-disponible"/>
+                        </HBox>
+                        <Label fx:id="lblCliente3" text="Cliente: Ninguno"/>
+                        <Label fx:id="lblProgreso3" text="Progreso: 0/0"/>
+                        <TextArea fx:id="txtLog3" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="text-area"/>
+                        <Button text="Iniciar Caja 3" onAction="#iniciarCaja3" styleClass="button-secondary" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Sección Inferior: Estadísticas e Historial -->
+            <SplitPane dividerPositions="0.4">
+                
+                <!-- Estadísticas (Izquierda) -->
+                <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #ffffff;">
+                    <Label text="Estadísticas en Tiempo Real" styleClass="section-title"/>
+                    
+                    <GridPane hgap="15" vgap="15">
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Ventas Totales" styleClass="stat-title"/>
+                            <Label fx:id="lblVentasTotales" text="0.0" styleClass="stat-value"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Clientes Atend." styleClass="stat-title"/>
+                            <Label fx:id="lblClientesTotales" text="0" styleClass="stat-value"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Mejor Caja" styleClass="stat-title"/>
+                            <Label fx:id="lblCajaLider" text="N/A" styleClass="stat-value-small"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Más Rápida" styleClass="stat-title"/>
+                            <Label fx:id="lblCajaRapida" text="N/A" styleClass="stat-value-small"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <Label text="Top Producto" styleClass="stat-title"/>
+                            <Label fx:id="lblProdVendido" text="N/A" styleClass="stat-value-small"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <Label text="Promedio Compra" styleClass="stat-title"/>
+                            <Label fx:id="lblPromedioTiempo" text="0.0 s" styleClass="stat-value-small"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+                
+                <!-- Historial (Derecha) -->
+                <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #ffffff;">
+                    <Label text="Historial de Ventas" styleClass="section-title"/>
+                    <TableView fx:id="tbHistorial" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn text="Fecha/Hora" prefWidth="120">
+                                <cellValueFactory><PropertyValueFactory property="fechaHora"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Caja" prefWidth="60">
+                                <cellValueFactory><PropertyValueFactory property="nombreCaja"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Cliente" prefWidth="100">
+                                <cellValueFactory><PropertyValueFactory property="nombreCliente"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Cant." prefWidth="40">
+                                <cellValueFactory><PropertyValueFactory property="cantidadProductos"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Total" prefWidth="80">
+                                <cellValueFactory><PropertyValueFactory property="totalPagado"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Tiempo (s)" prefWidth="60">
+                                <cellValueFactory><PropertyValueFactory property="tiempoProcesamientoSegundos"/></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </VBox>
+                
+            </SplitPane>
+        </SplitPane>
+    </center>
+
+</BorderPane>

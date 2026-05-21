@@ -1,0 +1,138 @@
+/* General App Styles */
+.root {
+    -fx-background-color: #f7f9fa;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20;
+    -fx-spacing: 15;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 0 1 0 0;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a29; /* Dark green */
+    -fx-padding: 10 0 5 0;
+}
+
+/* Cards / Boxes for Cash Registers */
+.caja-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);
+}
+
+.caja-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a29;
+}
+
+.caja-estado-disponible {
+    -fx-text-fill: #2ecc71; /* Light green */
+    -fx-font-weight: bold;
+}
+
+.caja-estado-procesando {
+    -fx-text-fill: #f39c12; /* Orange */
+    -fx-font-weight: bold;
+}
+
+.caja-estado-finalizado {
+    -fx-text-fill: #3498db; /* Blue */
+    -fx-font-weight: bold;
+}
+
+/* Statistics Cards */
+.stat-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #e1e8ed;
+    -fx-border-radius: 8;
+    -fx-padding: 10;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);
+    -fx-min-width: 140;
+}
+
+.stat-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-font-size: 20px;
+    -fx-text-fill: #1e3a29;
+    -fx-font-weight: bold;
+}
+
+.stat-value-small {
+    -fx-font-size: 14px;
+    -fx-text-fill: #1e3a29;
+    -fx-font-weight: bold;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #2ecc71; /* Light green */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 8 15;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #27ae60;
+}
+
+.button-secondary {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1e3a29;
+    -fx-border-color: #1e3a29;
+    -fx-border-radius: 5;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #f1f2f6;
+}
+
+.button-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+.button-danger:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* Text Fields & Areas */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ced6e0;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+}
+
+.text-area {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 12px;
+}
+
+/* Totals display */
+.total-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a29;
+}

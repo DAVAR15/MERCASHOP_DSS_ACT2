@@ -1,0 +1,154 @@
+[
+  {
+    "nombreCliente": "Federico",
+    "nombreCaja": "Caja 2",
+    "productos": [
+      {
+        "nombre": "Vino",
+        "precio": 45000.0,
+        "tiempoProcesamiento": 2
+      },
+      {
+        "nombre": "Huevos",
+        "precio": 18000.0,
+        "tiempoProcesamiento": 2
+      },
+      {
+        "nombre": "Frijoles",
+        "precio": 3000.0,
+        "tiempoProcesamiento": 2
+      }
+    ],
+    "totalPagado": 66000.0,
+    "tiempoProcesamientoSegundos": 0,
+    "fechaHora": "2026-05-21 00:23:12"
+  },
+  {
+    "nombreCliente": "Cliente 1",
+    "nombreCaja": "Caja 1",
+    "productos": [
+      {
+        "nombre": "Leche",
+        "precio": 3500.0,
+        "tiempoProcesamiento": 1000
+      },
+      {
+        "nombre": "Frijoles",
+        "precio": 3000.0,
+        "tiempoProcesamiento": 2
+      },
+      {
+        "nombre": "Vino",
+        "precio": 45000.0,
+        "tiempoProcesamiento": 2
+      }
+    ],
+    "totalPagado": 51500.0,
+    "tiempoProcesamientoSegundos": 1,
+    "fechaHora": "2026-05-21 00:23:12"
+  },
+  {
+    "nombreCliente": "Mertina",
+    "nombreCaja": "Caja 3",
+    "productos": [
+      {
+        "nombre": "Pan",
+        "precio": 2000.0,
+        "tiempoProcesamiento": 800
+      }
+    ],
+    "totalPagado": 2000.0,
+    "tiempoProcesamientoSegundos": 0,
+    "fechaHora": "2026-05-21 00:23:13"
+  },
+  {
+    "nombreCliente": "Cliente 2",
+    "nombreCaja": "Caja 1",
+    "productos": [
+      {
+        "nombre": "Leche",
+        "precio": 3500.0,
+        "tiempoProcesamiento": 1000
+      }
+    ],
+    "totalPagado": 3500.0,
+    "tiempoProcesamientoSegundos": 1,
+    "fechaHora": "2026-05-21 06:47:21"
+  },
+  {
+    "nombreCliente": "Luisa",
+    "nombreCaja": "Caja 2",
+    "productos": [
+      {
+        "nombre": "Frijoles",
+        "precio": 3000.0,
+        "tiempoProcesamiento": 2
+      },
+      {
+        "nombre": "Arroz",
+        "precio": 5000.0,
+        "tiempoProcesamiento": 1500
+      }
+    ],
+    "totalPagado": 8000.0,
+    "tiempoProcesamientoSegundos": 1,
+    "fechaHora": "2026-05-21 06:47:24"
+  },
+  {
+    "nombreCliente": "Feliciano",
+    "nombreCaja": "Caja 1",
+    "productos": [
+      {
+        "nombre": "Vino",
+        "precio": 45000.0,
+        "tiempoProcesamiento": 2
+      }
+    ],
+    "totalPagado": 45000.0,
+    "tiempoProcesamientoSegundos": 0,
+    "fechaHora": "2026-05-21 06:48:35"
+  },
+  {
+    "nombreCliente": "Daniel",
+    "nombreCaja": "Caja 2",
+    "productos": [
+      {
+        "nombre": "Huevos",
+        "precio": 18000.0,
+        "tiempoProcesamiento": 2
+      },
+      {
+        "nombre": "Pan",
+        "precio": 2000.0,
+        "tiempoProcesamiento": 800
+      }
+    ],
+    "totalPagado": 20000.0,
+    "tiempoProcesamientoSegundos": 0,
+    "fechaHora": "2026-05-21 06:48:36"
+  },
+  {
+    "nombreCliente": "Juan",
+    "nombreCaja": "Caja 3",
+    "productos": [
+      {
+        "nombre": "Frijoles",
+        "precio": 3000.0,
+        "tiempoProcesamiento": 2
+      },
+      {
+        "nombre": "Arroz",
+        "precio": 5000.0,
+        "tiempoProcesamiento": 1500
+      },
+      {
+        "nombre": "Leche",
+        "precio": 3500.0,
+        "tiempoProcesamiento": 1000
+      }
+    ],
+    "totalPagado": 11500.0,
+    "tiempoProcesamientoSegundos": 2,
+    "fechaHora": "2026-05-21 06:48:37"
+  }
+]
